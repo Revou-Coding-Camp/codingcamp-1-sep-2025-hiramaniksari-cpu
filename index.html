@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do List with Table</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-200 font-sans p-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl p-8 mt-12">
+        <h1 class="text-4xl font-extrabold text-pink-500 text-center mb-8">To Do List📝</h1>
+        
+        <form id="todoForm" class="flex flex-col md:flex-row gap-4 mb-8">
+            <input type="text" id="todoInput" class="flex-1 p-3 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition-shadow" placeholder="Enter a new task...">
+            <input type="date" id="dateInput" class="p-3 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition-shadow">
+            <button type="submit" class="bg-pink-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-pink-700 transition-colors">Add</button>
+        </form
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center space-x-4">
+                <label for="filterOption" class="text-gray-600 font-medium">Filter:</label>
+                <select id="filterOption" class="p-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+        <button id="deleteAllBtn" class="bg-red-500 text-white font-medium py-1 px-4 rounded-lg hover:bg-red-600 transition-colors">
+                Delete
+            </button>
+        </div>
+            </div>
+
+        <div class="overflow-x-auto shadow-lg rounded-xl">
+            <table class="min-w-full bg-white border-collapse">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="py-3 px-4 text-left text-sm font-semibold text-pink-600 uppercase tracking-wider rounded-tl-xl">Task</th>
+                        <th class="py-3 px-4 text-left text-sm font-semibold text-pink-600 uppercase tracking-wider">Due Date</th>
+                        <th class="py-3 px-4 text-left text-sm font-semibold text-pink-600 uppercase tracking-wider">Status</th>
+                        <th class="py-3 px-4 text-left text-sm font-semibold text-pink-600 uppercase tracking-wider rounded-tr-xl">Action</th>
+                </thead>
+                <tbody id="todoTableBody" class="divide-y divide-gray-200">
+                    <tr id="noTasksRow">
+                        <td colspan="4" class="text-center py-8 text-gray-500 italic">No Task Found</td>
+                    </tr>
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
